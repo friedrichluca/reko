@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NetQuest REKO – Rechnernetze spielerisch lernen</title>
+  <meta name="description" content="Lern-Webapp für das REKO-Testat: Quiz, Schichten-Sortierer, Paket-Reise, Ablauf-Puzzles, Speed-Runde, Subnetz-Labor und Testat-Simulator.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#/" class="brand" aria-label="Startseite">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#5eead4"/><path d="M8 22V10l8 8V10M16 18l8 4V10" fill="none" stroke="#0b1020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>NetQuest <em>REKO</em></span>
+    </a>
+    <div class="lvlbox" title="Level & XP">
+      <span class="lvl" id="lvl">Lv 1</span>
+      <div class="xpwrap"><div class="xpline"><span id="lvlname"></span><span id="xptxt"></span></div><div class="xpbar"><i id="xpbar"></i></div></div>
+    </div>
+    <span class="streak" title="Lerntage in Folge">🔥 <b id="streak">0</b></span>
+    <span class="countdown" id="countdown"></span>
+  </header>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#/" data-r=""><span>🌐</span>Netz</a>
+    <a href="#/spiele" data-r="spiele"><span>🎮</span>Spiele</a>
+    <a href="#/testat" data-r="testat"><span>📝</span>Testat</a>
+    <a href="#/stats" data-r="stats"><span>📊</span>Fortschritt</a>
+  </nav>
+  <main id="app" tabindex="-1"></main>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" hidden></div>
+  <noscript><p style="padding:2rem">Bitte JavaScript aktivieren.</p></noscript>
+  <script src="js/content.js"></script>
+  <script src="js/gen.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
