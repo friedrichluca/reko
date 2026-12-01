@@ -75,6 +75,7 @@
     touchStreak();
     const after = levelInfo();
     if (after.lvl > before) toast(`🎉 Level ${after.lvl}: <b>${esc(after.name)}</b>`, 'level');
+    if (isLocked()) setTimeout(route, 1500); // kurz die Level-Meldung zeigen, dann sperren
     save(); renderTop();
   }
 
@@ -789,8 +790,20 @@
 
   /* ---------------- Router ---------------- */
   function go(h) { location.hash = h; }
+  /* ---------------- Sperre ab 20.000 XP ---------------- */
+  const LOCK_XP = 20000;
+  const isLocked = () => S.xp >= LOCK_XP;
+  views.locked = () => {
+    closeModal();
+    app.innerHTML = `<div class="card center result lockscreen"><div class="big-emoji">🔒</div>
+      <h1>Gesperrt</h1>
+      <p>Du hast <b>${S.xp.toLocaleString('de-DE')} XP</b> gesammelt und bist <b>Testat-Legende</b>.</p>
+      <p class="muted">Ab ${LOCK_XP.toLocaleString('de-DE')} XP ist NetQuest REKO abgeschlossen. Hier gibt es nichts mehr zu holen.</p></div>`;
+  };
   function route() {
     keyHandler = null; clearInterval(speedTimer); clearInterval(probeTimer);
+    document.body.classList.toggle('is-locked', isLocked());
+    if (isLocked()) { views.locked(); renderTop(); window.scrollTo(0, 0); return; }
     const parts = (location.hash || '#/').slice(2).split('/');
     const v = parts[0] || 'home';
     (views[v] || views.home)(parts[1], parts[2]);
@@ -810,7 +823,7 @@
   }
 
   route();
-  intro();
+  if (!isLocked()) intro();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

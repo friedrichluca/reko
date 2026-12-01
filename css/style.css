@@ -315,3 +315,8 @@ textarea:focus, input:focus { outline: none; border-color: var(--accent); }
   .hero-stats { width: 100%; } .hero-stats .stat { flex: 1; min-width: 0; }
 }
 .mobonly{display:none}@media (max-width:700px){.mobonly{display:inline}}
+
+/* Sperre ab 20.000 XP */
+body.is-locked .nav { display: none; }
+body.is-locked { padding-bottom: 30px; }
+.lockscreen { margin-top: 12vh; border-color: rgba(251, 191, 36, .45); }
