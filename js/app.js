@@ -48,7 +48,7 @@
     [1350, 'Senior-Admin'], [1900, 'Netzwerk-Architekt:in'], [2600, 'Packet Whisperer'], [3500, 'Firewall-Bändiger:in'],
     [4500, 'Routing-Profi'], [5600, 'Subnetz-Zauberer:in'], [6800, 'Protokoll-Detektiv:in'], [8100, 'Security-Engineer'],
     [9500, 'Network Engineer'], [11000, 'Backbone-Betreiber:in'], [12600, 'Core-Router'], [14300, 'Internet-Pionier:in'],
-    [16100, 'RFC-Autor:in'], [18000, 'Testat-Legende']
+    [16100, 'RFC-Autor:in'], [18000, 'Internet-Legende'], [20000, 'Testat-Legende']
   ];
   // Ab Level 20 (Maximum) gibt es keinen nächsten Schwellwert mehr – die XP-Leiste läuft dann in 2000er-Schritten weiter.
   function levelInfo(xp = S.xp) {
