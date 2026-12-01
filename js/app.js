@@ -79,7 +79,41 @@
     save(); renderTop();
   }
 
+  /* ---------------- Sound: Störgeräusch bei richtigen Antworten ---------------- */
+  let actx = null, lastNoise = 0;
+  function noise(dur = 0.6) {
+    const now = Date.now();
+    if (now - lastNoise < 200) return;           // nicht mehrfach gleichzeitig
+    lastNoise = now;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      const sr = actx.sampleRate, len = Math.floor(sr * dur);
+      const buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      // Rauschen mit zufälligen Knackser-Bursts → klingt nach kaputtem Funk
+      let burst = 1;
+      for (let i = 0; i < len; i++) {
+        if (i % Math.floor(sr / 40) === 0) burst = Math.random() < 0.35 ? 0.15 : 1;
+        d[i] = (Math.random() * 2 - 1) * burst * (Math.random() < 0.002 ? 3 : 1);
+      }
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.6;
+      const g = actx.createGain();
+      const t = actx.currentTime;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.5, t + 0.01);   // laut, aber gedeckelt (Kopfhörer!)
+      g.gain.setValueAtTime(0.5, t + dur - 0.08);
+      g.gain.linearRampToValueAtTime(0, t + dur);
+      const comp = actx.createDynamicsCompressor();   // verhindert Übersteuern
+      src.connect(bp).connect(g).connect(comp).connect(actx.destination);
+      src.start(t); src.stop(t + dur);
+    } catch (e) { /* kein Audio verfügbar */ }
+  }
+
   function grade(id, ok) {
+    if (ok) noise();
     const t = ITEMS[id];
     const before = t ? stars(t) : 0;
     const it = S.items[id] || (S.items[id] = { b: 0, s: 0, c: 0, w: 0 });
@@ -507,7 +541,7 @@
       const it = items[+itemEl.dataset.i], n = +layerEl.dataset.n;
       if (it.L.includes(n)) {
         $('.ldrop', layerEl).appendChild(itemEl); itemEl.classList.remove('sel'); itemEl.classList.add('ok'); itemEl.draggable = false; itemEl.disabled = true;
-        itemEl.title = it.ex; placed++; sel = null;
+        itemEl.title = it.ex; placed++; sel = null; noise(0.4);
         if (firstTry[it.l] === undefined) firstTry[it.l] = true;
         $('#sc').textContent = `${placed}/${items.length}`;
         if (placed === items.length) finish();
@@ -619,7 +653,7 @@
     $$('.sstep').forEach(b => b.onclick = () => {
       if (+b.dataset.k === pos) {
         $('#done').insertAdjacentHTML('beforeend', `<li class="pop">${esc(s.steps[pos])}</li>`);
-        b.remove(); pos++;
+        b.remove(); pos++; noise(0.4);
         if (pos === s.steps.length) finish();
       } else { mistakes++; $('#mis').textContent = mistakes + ' Fehler'; shake(b); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 500); }
     });
