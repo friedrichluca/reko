@@ -792,13 +792,14 @@
   function go(h) { location.hash = h; }
   /* ---------------- Sperre ab 20.000 XP ---------------- */
   const LOCK_XP = 20000;
-  const isLocked = () => S.xp >= LOCK_XP;
+  const xpLocked = () => S.xp >= LOCK_XP;
+  const isLocked = () => xpLocked() || (S.streak && S.streak.count > 5);
   views.locked = () => {
     closeModal();
     app.innerHTML = `<div class="card center result lockscreen"><div class="big-emoji">🔒</div>
       <h1>Gesperrt</h1>
-      <p>Du hast <b>${S.xp.toLocaleString('de-DE')} XP</b> gesammelt und bist <b>Testat-Legende</b>.</p>
-      <p class="muted">Ab ${LOCK_XP.toLocaleString('de-DE')} XP ist NetQuest REKO abgeschlossen. Hier gibt es nichts mehr zu holen.</p></div>`;
+      ${xpLocked() ? `<p>Du hast <b>${S.xp.toLocaleString('de-DE')} XP</b> gesammelt und bist <b>Testat-Legende</b>.</p>
+      <p class="muted">Ab ${LOCK_XP.toLocaleString('de-DE')} XP ist NetQuest REKO abgeschlossen. Hier gibt es nichts mehr zu holen.</p>` : ''}</div>`;
   };
   function route() {
     keyHandler = null; clearInterval(speedTimer); clearInterval(probeTimer);
