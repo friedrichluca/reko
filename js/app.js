@@ -45,11 +45,15 @@
 
   const LEVELS = [
     [0, 'Praktikant:in'], [120, 'Azubi'], [300, 'Helpdesk'], [550, 'Junior-Admin'], [900, 'Netzwerk-Admin'],
-    [1350, 'Senior-Admin'], [1900, 'Netzwerk-Architekt:in'], [2600, 'Packet Whisperer'], [3500, 'Testat-Legende']
+    [1350, 'Senior-Admin'], [1900, 'Netzwerk-Architekt:in'], [2600, 'Packet Whisperer'], [3500, 'Firewall-Bändiger:in'],
+    [4500, 'Routing-Profi'], [5600, 'Subnetz-Zauberer:in'], [6800, 'Protokoll-Detektiv:in'], [8100, 'Security-Engineer'],
+    [9500, 'Network Engineer'], [11000, 'Backbone-Betreiber:in'], [12600, 'Core-Router'], [14300, 'Internet-Pionier:in'],
+    [16100, 'RFC-Autor:in'], [18000, 'Testat-Legende']
   ];
+  // Ab Level 20 (Maximum) gibt es keinen nächsten Schwellwert mehr – die XP-Leiste läuft dann in 2000er-Schritten weiter.
   function levelInfo(xp = S.xp) {
     let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++;
-    const cur = LEVELS[i][0], next = LEVELS[i + 1] ? LEVELS[i + 1][0] : cur + 1000;
+    const cur = LEVELS[i][0], next = LEVELS[i + 1] ? LEVELS[i + 1][0] : cur + 2000;
     return { lvl: i + 1, name: LEVELS[i][1], pct: Math.min(1, (xp - cur) / (next - cur)), next, cur };
   }
 
